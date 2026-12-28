@@ -532,6 +532,54 @@ a {
 }
 
 /* ------------------------------------------------------------------ *
+ * Page transition
+ *
+ * Opacity only. The home page runs its own staggered entrance under
+ * this, and a transform here would fight it.
+ * ------------------------------------------------------------------ */
+.page-enter {
+  animation: page-enter var(--dur-base) var(--ease-out-soft);
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Orbit tilt
+ *
+ * The angles come from OrbitTilt as custom properties. Registering
+ * them means the browser interpolates the transition between pointer
+ * frames instead of snapping, which is what keeps it feeling weighted
+ * rather than twitchy.
+ * ------------------------------------------------------------------ */
+@property --tilt-x {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --tilt-y {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.orbit-tilt {
+  perspective: 900px;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
+  transition:
+    --tilt-x var(--dur-slow) var(--ease-out-expo),
+    --tilt-y var(--dur-slow) var(--ease-out-expo);
+}
+
+/* ------------------------------------------------------------------ *
  * Footer wordmark
  * ------------------------------------------------------------------ */
 .footer-wordmark {

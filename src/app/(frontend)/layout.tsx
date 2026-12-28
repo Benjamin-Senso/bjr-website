@@ -6,6 +6,7 @@ import { AuroraBackdrop } from './components/AuroraBackdrop'
 import { GlassFilter } from './components/GlassFilter'
 import { Nav, type NavRoute } from './components/Nav'
 import { Footer } from './components/Footer'
+import { PageTransition } from './components/PageTransition'
 import { JsonLd } from './components/JsonLd'
 import { ConsentDefaults } from './components/ConsentDefaults'
 import { ConsentBanner } from './components/ConsentBanner'
@@ -73,7 +74,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <GlassFilter />
         <AuroraBackdrop />
         <Nav routes={routes} cta={{ href: '/contact', label: 'Contact' }} />
-        {children}
+        <PageTransition>{children}</PageTransition>
         <Footer text={settings?.footerText} name={settings?.name} />
         {gtmId ? <ConsentBanner /> : null}
       </body>

@@ -23,6 +23,12 @@ export function Prose({ children }: { children: React.ReactNode }) {
           'text-foreground/90 mx-auto max-w-[68ch] leading-relaxed',
           // Paragraphs
           '[&_p+p]:mt-4',
+          // The opening paragraph carries the page. Set larger and brighter
+          // than the rest so a long body has a way in, instead of presenting
+          // as one flat grey block the eye slides off. :first-of-type rather
+          // than :first-child because RichText renders its own wrapper and the
+          // body does not always open on a paragraph.
+          '[&>*>p:first-of-type]:text-foreground [&>*>p:first-of-type]:text-[1.1875rem] [&>*>p:first-of-type]:leading-[1.7]',
           // Headings
           '[&_h2]:font-display [&_h2]:mt-10 [&_h2]:mb-3 [&_h2]:text-2xl [&_h2]:font-normal',
           '[&_h3]:font-display [&_h3]:mt-8 [&_h3]:mb-2 [&_h3]:text-xl [&_h3]:font-normal',

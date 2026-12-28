@@ -1,5 +1,6 @@
 import type { SiteSetting, WorkItem } from '@/payload-types'
 import { Orbit } from './Orbit'
+import { OrbitTilt } from './OrbitTilt'
 import { RichLine } from './RichLine'
 
 /**
@@ -20,7 +21,9 @@ export function Hero({
   return (
     <header className="flex flex-col items-center text-center">
       <div className="rise" style={{ '--step': 0 } as React.CSSProperties}>
-        <Orbit name={name} profileImage={profileImage} items={workItems} />
+        <OrbitTilt>
+          <Orbit name={name} profileImage={profileImage} items={workItems} />
+        </OrbitTilt>
       </div>
 
       <h1
