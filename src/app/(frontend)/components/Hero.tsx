@@ -1,8 +1,11 @@
-import Image from 'next/image'
 import type { SiteSetting, WorkItem } from '@/payload-types'
-import { resolveMedia } from '../lib/media'
+import { Orbit } from './Orbit'
 import { RichLine } from './RichLine'
 
+/**
+ * The elements resolve in order down the page: ring, name, line. --step is
+ * their place in that sequence; the .rise rule turns it into a delay.
+ */
 export function Hero({
   name,
   bio,
@@ -14,37 +17,24 @@ export function Hero({
   profileImage: SiteSetting['profileImage']
   workItems?: WorkItem[]
 }) {
-  const avatar = resolveMedia(profileImage)
-  const initials = name
-    .split(' ')
-    .map((part) => part[0])
-    .filter(Boolean)
-    .slice(0, 2)
-    .join('')
-
   return (
     <header className="flex flex-col items-center text-center">
-      <div className="border-border relative h-24 w-24 overflow-hidden rounded-full border bg-white/[0.04]">
-        {avatar ? (
-          <Image
-            src={avatar.url}
-            alt={avatar.alt || name}
-            fill
-            sizes="96px"
-            className="object-cover"
-            priority
-          />
-        ) : (
-          <span className="text-muted flex h-full w-full items-center justify-center text-2xl font-medium">
-            {initials}
-          </span>
-        )}
+      <div className="rise" style={{ '--step': 0 } as React.CSSProperties}>
+        <Orbit name={name} profileImage={profileImage} items={workItems} />
       </div>
-      <h1 className="mt-5 font-display text-3xl font-normal sm:text-4xl">{name}</h1>
+
+      <h1
+        className="font-display rise mt-6 text-3xl font-normal sm:text-4xl"
+        style={{ '--step': 1 } as React.CSSProperties}
+      >
+        {name}
+      </h1>
+
       <RichLine
         text={bio}
         items={workItems}
-        className="text-muted mt-2 max-w-prose leading-relaxed text-balance"
+        className="text-muted rise mt-2 max-w-prose leading-relaxed text-balance"
+        style={{ '--step': 2 } as React.CSSProperties}
       />
     </header>
   )

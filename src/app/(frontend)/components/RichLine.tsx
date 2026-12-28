@@ -67,15 +67,17 @@ export function RichLine({
   text,
   items = [],
   className,
+  style,
 }: {
   text: string
   items?: WorkItem[]
   className?: string
+  style?: React.CSSProperties
 }) {
   const bySlug = new Map(items.filter((item) => item.slug).map((item) => [item.slug as string, item]))
 
   return (
-    <p className={className}>
+    <p className={className} style={style}>
       {tokenize(text).map((token, i) => {
         if (token.kind === 'em') {
           return (

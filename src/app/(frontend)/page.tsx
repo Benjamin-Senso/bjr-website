@@ -5,6 +5,7 @@ import { SectionPanel } from './components/SectionPanel'
 import { PageShell } from './components/PageShell'
 import { WorkPreview } from './components/WorkPreview'
 import { Subscribe } from './components/Subscribe'
+import { Reveal } from './components/Reveal'
 import { RichLine } from './components/RichLine'
 import { JsonLd } from './components/JsonLd'
 import { profilePageSchema } from './lib/schema'
@@ -43,24 +44,38 @@ export default async function HomePage() {
         workItems={workItems}
       />
 
+      {/* The hero's own sequence runs to step 2, so the rest of the fold
+          continues the same count rather than starting a second one. */}
       {home.statement ? (
         <RichLine
           text={home.statement}
           items={workItems}
-          className="text-foreground/90 mt-5 max-w-prose text-center text-[1.0625rem] leading-[1.8] text-balance"
+          className="text-foreground/90 rise mt-5 max-w-prose text-center text-[1.0625rem] leading-[1.8] text-balance"
+          style={{ '--step': 3 } as React.CSSProperties}
         />
       ) : null}
 
-      <Socials socials={settings.socials} />
+      <div className="rise" style={{ '--step': 4 } as React.CSSProperties}>
+        <Socials socials={settings.socials} />
+      </div>
 
-      <Subscribe placement="home" variant="inline" />
+      <div
+        className="rise flex w-full justify-center"
+        style={{ '--step': 5 } as React.CSSProperties}
+      >
+        <Subscribe placement="home" variant="inline" />
+      </div>
 
-      <WorkPreview items={previewItems} />
+      <Reveal className="w-full">
+        <WorkPreview items={previewItems} />
+      </Reveal>
 
       {links.length ? (
         <section className="mt-10 grid w-full grid-cols-1 gap-4">
-          {links.map((link) => (
-            <SectionPanel key={link.id ?? link.url} link={link} />
+          {links.map((link, i) => (
+            <Reveal key={link.id ?? link.url} delay={i * 70}>
+              <SectionPanel link={link} />
+            </Reveal>
           ))}
         </section>
       ) : null}

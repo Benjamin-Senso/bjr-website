@@ -398,6 +398,152 @@ a {
   }
 }
 
+/* ------------------------------------------------------------------ *
+ * Orbit
+ *
+ * The portrait with the ventures circling it. The track spins and every
+ * chip counter-spins on the same period, so a chip travels the ring
+ * without ever tilting. Both animations are caught by the reduced-motion
+ * block at the end of this file, which leaves the ring laid out and
+ * still.
+ * ------------------------------------------------------------------ */
+.orbit-stage {
+  width: 272px;
+  height: 272px;
+}
+
+@media (min-width: 640px) {
+  .orbit-stage {
+    width: 320px;
+    height: 320px;
+  }
+}
+
+/* Drawn at twice the chips' radius so the chips sit on the line. */
+.orbit-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 81%;
+  height: 81%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  /* A brighter arc at the top, fading round, so the ring reads as lit from
+     above rather than drawn with a pen. */
+  mask-image: linear-gradient(to bottom, #000 10%, rgba(0, 0, 0, 0.35) 70%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 10%, rgba(0, 0, 0, 0.35) 70%, transparent);
+}
+
+.orbit-avatar {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 58%;
+  height: 58%;
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.16),
+    0 0 44px rgba(0, 0, 0, 0.6);
+}
+
+.orbit-track {
+  position: absolute;
+  inset: 0;
+  animation: orbit-spin 56s linear infinite;
+}
+
+.orbit-chip {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  animation: orbit-spin 56s linear infinite reverse;
+}
+
+.orbit-chip-face {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(10, 9, 14, 0.75);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  transition:
+    transform var(--dur-base) var(--ease-out-expo),
+    border-color var(--dur-fast) linear;
+}
+
+.orbit-chip:hover .orbit-chip-face {
+  transform: scale(1.12);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Entrance
+ *
+ * The hero resolves in one pass on load: each piece rises a little and
+ * fades up, a beat after the one above it. --step is the element's place
+ * in that order, set inline.
+ * ------------------------------------------------------------------ */
+.rise {
+  opacity: 0;
+  animation: rise var(--dur-slow) var(--ease-out-expo) forwards;
+  animation-delay: calc(var(--step, 0) * 90ms);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Scroll reveal. The element waits at rest until its observer adds
+   .is-in, so nothing below the fold animates before it is looked at. */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity var(--dur-slow) var(--ease-out-expo),
+    transform var(--dur-slow) var(--ease-out-expo);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ------------------------------------------------------------------ *
+ * Footer wordmark
+ * ------------------------------------------------------------------ */
+.footer-wordmark {
+  /* Sized so the longest name still fits the viewport width rather than being
+     clipped at both ends by the overflow guard. */
+  font-size: clamp(2.25rem, 10.5vw, 8.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: rgba(255, 255, 255, 0.045);
+  user-select: none;
+}
+
 /* Respect users who prefer reduced motion.
    Transforms are removed outright; colour changes are kept but made
    instant, so hover still communicates interactivity. */

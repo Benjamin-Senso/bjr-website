@@ -74,7 +74,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <AuroraBackdrop />
         <Nav routes={routes} cta={{ href: '/contact', label: 'Contact' }} />
         {children}
-        <Footer text={settings?.footerText} />
+        <Footer text={settings?.footerText} name={settings?.name} />
         {gtmId ? <ConsentBanner /> : null}
       </body>
     </html>
